@@ -121,7 +121,7 @@ RUN rm /opt && mkdir /opt
 ## Install 1Password
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=tmpfs,dst=/tmp \
-    /ctx/build/42-1password-install.sh 
+    /ctx/build/42-1password-install.sh
 
 ### IMAGE METADATA
 ## The Containerfile owns the metadata schema baked into every image. Local
