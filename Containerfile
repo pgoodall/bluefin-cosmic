@@ -114,7 +114,7 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
 ## Make the /opt directory an immutable real directory for build-time packages
 ## (e.g. google-chrome, 1Password). Need to chmod it to all users to see the 
 ## directory.
-RUN rm /opt && mkdir /opt && chmod +rx /opt 
+RUN rm /opt && mkdir /opt && chmod +rx /opt
 ## RUN rm -rf /opt && ln -s /var/opt /opt
 
 ## Install 1Password
