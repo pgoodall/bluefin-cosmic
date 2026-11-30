@@ -111,11 +111,10 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     /ctx/build/90-clean-stage.sh
 
 ### /opt
-## Makes /opt writeable by default. Needs to be here to make the main image
-## build strict (no /opt there). This is for downstream images/stuff like k0s.
-## If you need /opt as an immutable real directory for build-time packages
-## (e.g. google-chrome, docker-desktop), replace the next line with:
-RUN rm /opt && mkdir /opt
+## Make the /opt directory an immutable real directory for build-time packages
+## (e.g. google-chrome, 1Password). Need to chmod it to all users to see the
+## directory.
+RUN rm /opt && mkdir /opt && chmod +rx /opt
 ## RUN rm -rf /opt && ln -s /var/opt /opt
 
 ## Install 1Password
