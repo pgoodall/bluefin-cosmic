@@ -97,9 +97,7 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
         echo "--- Install VS Code..." && \
         /ctx/build/40-vscode-install.sh && \
         echo "--- Install Tailscale..." && \
-        /ctx/build/41-tailscale-install.sh && \
-        echo "--- Install 1Password..." && \
-        /ctx/build/42-1password-prep.sh \
+        /ctx/build/41-tailscale-install.sh \
     '
 
 ### CLEANUP
@@ -117,8 +115,13 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
 ## build strict (no /opt there). This is for downstream images/stuff like k0s.
 ## If you need /opt as an immutable real directory for build-time packages
 ## (e.g. google-chrome, docker-desktop), replace the next line with:
-##   RUN rm /opt && mkdir /opt
-# RUN rm -rf /opt && ln -s /var/opt /opt
+RUN rm /opt && mkdir /opt
+## RUN rm -rf /opt && ln -s /var/opt /opt
+
+## Install 1Password
+RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
+    --mount=type=tmpfs,dst=/tmp \
+    /ctx/build/42-1password-install.sh 
 
 ### IMAGE METADATA
 ## The Containerfile owns the metadata schema baked into every image. Local
