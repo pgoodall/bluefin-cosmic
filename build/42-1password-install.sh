@@ -74,7 +74,7 @@ MCP_BINARY_PATH="${DEST_DIR}/1password-mcp"
 if [ -f "$MCP_BINARY_PATH" ]; then
     sudo chgrp "${MCP_GROUP_NAME}" $MCP_BINARY_PATH
     sudo chmod g+s $MCP_BINARY_PATH
-    
+
     # Preserve the pre-rename `onepassword-mcp` binary name as an in-package alias
     # so MCP clients configured against the old path keep working after the rename
     # to 1password-mcp.
