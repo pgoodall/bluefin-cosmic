@@ -92,8 +92,6 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
         /ctx/build/20-packages-and-services.sh && \
         echo "--- Install Cosmic Desktop..." && \
         /ctx/build/30-cosmic-desktop.sh && \
-        # Make /opt writable by a privileged user
-        systemctl enable ostree-state-overlay@opt.service && \
         echo "--- Install VS Code..." && \
         /ctx/build/40-vscode-install.sh && \
         echo "--- Install Tailscale..." && \
