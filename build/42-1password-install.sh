@@ -29,8 +29,12 @@ echo "Essential preparation for installing 1Password..."
 <<EOT /usr/bin/sh
 set -xeuo pipefail
 cat > /usr/lib/sysusers.d/onepassword.conf << EOF
-g onepassword /opt/1password/1password
-g onepassword-mcp /opt/1Password-mcp
+# Type  Name            ID      GECOS
+g       onepassword     -       -
+g       onepassword     /opt/1Password/1password
+g       onepassword     /opt/1Password/1Password-BrowserSupport
+g       onepassword-mcp -       -
+g       onepassword-mcp /opt/1Password/1password-mcp
 EOF
 EOT
 
@@ -46,6 +50,7 @@ if [ -d ${DEST_DIR} ]; then
 fi
 echo "Creating the destination directory and copying files ..."
 sudo mkdir -p ${DEST_DIR} && sudo mv 1password-*/* ${DEST_DIR}
+
 # Install 1Password policy file for system unlock
 install -Dm0644 ${ONEPASSWORD_DIR}/com.1password.1Password.policy -t /usr/share/polkit-1/actions/
 
@@ -112,12 +117,16 @@ fi
 
 echo "Copying over the 1Password icons..."
 if [ -d /usr/share/icons ]; then
-    cp -rf ${DEST_DIR}/resources/icons/* /usr/share/icons/
+    cp -Rf ${DEST_DIR}/resources/icons/* /usr/share/icons/
     # Update theme mtime to indicate update
     touch /usr/share/icons/hicolor
 fi
 
 # Register path symlink even if it doesn't exist yet
 ln -sf /opt/1Password/1password /usr/bin/1password
+
+# Testing whether the files are actually updated
+echo "1Password updated at $(date +%Y-%m-%d-%T)" | tee ${DEST_DIR}/update.txt
+echo "version $(/opt/1Password/1password --version)" | tee --append ${DEST_DIR}/update.txt
 
 echo "1Password install complete!"
