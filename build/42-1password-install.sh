@@ -30,10 +30,10 @@ echo "Essential preparation for installing 1Password..."
 set -xeuo pipefail
 cat > /usr/lib/sysusers.d/onepassword.conf << EOF
 # Type  Name            ID      GECOS
-g       onepassword     -       -
+g       onepassword     901      -
 g       onepassword     /opt/1Password/1password
 g       onepassword     /opt/1Password/1Password-BrowserSupport
-g       onepassword-mcp -       -
+g       onepassword-mcp 902       -
 g       onepassword-mcp /opt/1Password/1password-mcp
 EOF
 EOT
@@ -62,7 +62,7 @@ GROUP_NAME="onepassword"
 
 # Setup the Core App Integration helper binary with the correct permissions and group
 if [ ! "$(getent group "${GROUP_NAME}")" ]; then
-    groupadd -r "${GROUP_NAME}"
+    groupadd -r -g 901 "${GROUP_NAME}"
 fi
 BROWSER_SUPPORT_PATH="${DEST_DIR}/1Password-BrowserSupport"
 # This gives no extra permissions to the binary. It only hardens it against environmental tampering.
@@ -73,7 +73,7 @@ sudo chmod g+s ${BROWSER_SUPPORT_PATH}
 # connecting peers via SO_PEERCRED.
 MCP_GROUP_NAME="onepassword-mcp"
 if [ ! "$(getent group "${MCP_GROUP_NAME}")" ]; then
-    groupadd -r "${MCP_GROUP_NAME}"
+    groupadd -r -g 902 "${MCP_GROUP_NAME}"
 fi
 MCP_BINARY_PATH="${DEST_DIR}/1password-mcp"
 if [ -f "$MCP_BINARY_PATH" ]; then
