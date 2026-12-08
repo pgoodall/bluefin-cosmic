@@ -130,7 +130,7 @@ ln -sf /opt/1Password/1password /usr/bin/1password
 echo "::endgoup::"
 
 echo "::group:: Install 1Password CLI"
-## I'm installing 1Password CLI manually because the homebrew install doesn't 
+## I'm installing 1Password CLI manually because the homebrew install doesn't
 ## set the right group or setgid. I cannot set these afterward either.
 ARCH="amd64"
 OP_DEST_DIR="/opt/1Password-CLI"
@@ -156,7 +156,7 @@ echo "version: ${OP_VERSION}" | tee --append ${OP_DEST_DIR}/update.txt
 echo "::endgroup::"
 
 # Testing whether the files are actually updated
-# Working on a Lambda to get the 1Password version 
+# Working on a Lambda to get the 1Password version
 echo "1Password updated at $(date +%Y-%m-%d-%T)" | tee ${DEST_DIR}/update.txt
 
 echo "1Password install complete!"
