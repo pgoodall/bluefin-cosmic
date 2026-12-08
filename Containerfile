@@ -36,7 +36,7 @@
 
 # OCI context images - imported below and pinned directly in their FROM lines.
 # The base image is pinned in the FROM line below and updated by Renovate.
-FROM ghcr.io/projectbluefin/common:latest@sha256:0f559ffa2c690d2d0a4f548f05e438394e78989278611884407df5a29fccca45 AS common
+FROM ghcr.io/projectbluefin/common:latest@sha256:a1fd153b9ba33653f039c995587cd18231007bab0a13dfa692ddcdd5ae1cfe41 AS common
 FROM ghcr.io/ublue-os/brew:latest@sha256:24e334c634da33caac0b4e740780477195a1ef23651810edd89e3da3a519cd75 AS brew
 
 # Context stage - combine local and imported OCI container resources
@@ -51,7 +51,7 @@ COPY --from=brew /system_files /oci/brew
 
 # Base Image - GNOME included (Fedora official OSTree desktop)
 # Renovate will keep the digest pin up to date.
-FROM quay.io/fedora-ostree-desktops/silverblue:45@sha256:77ae5529fc35fc6bb12c3c82ef13a6ec6d2b4087e5925358d8b2313046950c9f
+FROM quay.io/fedora-ostree-desktops/silverblue:45@sha256:a79bfdc298fffdbc96642385a5ab33443c50c348611f0d0567f99cffe558ba48
 
 # Image identity - these define how bootc, fastfetch, and the ublue ecosystem
 # recognize your image. Change these to match your project name.
