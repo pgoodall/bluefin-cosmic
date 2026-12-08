@@ -23,18 +23,20 @@ DEST_DIR="/opt/1Password"
 ONEPASSWORD_DIR="/ctx/custom/files/1Password"
 
 ### Install 1Password from Official Repository
-echo "Essential preparation for installing 1Password..."
+echo "::group:: Install 1Password"
 
 # Make sure there is a corresponding sysusers.d user before the install
 <<EOT /usr/bin/sh
 set -xeuo pipefail
 cat > /usr/lib/sysusers.d/onepassword.conf << EOF
 # Type  Name            ID      GECOS
-g       onepassword     901      -
+g       onepassword     901     -
 g       onepassword     /opt/1Password/1password
 g       onepassword     /opt/1Password/1Password-BrowserSupport
-g       onepassword-mcp 902       -
+g       onepassword-mcp 902     -
 g       onepassword-mcp /opt/1Password/1password-mcp
+g       onepassword-cli 903     -
+g       onepassword-cli /usr/local/bin/op
 EOF
 EOT
 
@@ -125,8 +127,36 @@ fi
 # Register path symlink even if it doesn't exist yet
 ln -sf /opt/1Password/1password /usr/bin/1password
 
+echo "::endgoup::"
+
+echo "::group:: Install 1Password CLI"
+## I'm installing 1Password CLI manually because the homebrew install doesn't
+## set the right group or setgid. I cannot set these afterward either.
+ARCH="amd64"
+OP_DEST_DIR="/opt/1Password-CLI"
+OP_VERSION="v$(wget -qO- https://app-updates.agilebits.com/check/1/0/CLI2/en/2.0.0/N | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+' | head -n1)"
+if [ "$OP_VERSION" = "v" ]; then
+    echo "Couldn't determine the latest 1Password CLI version"
+    exit 1
+fi
+wget "https://cache.agilebits.com/dist/1P/op2/pkg/${OP_VERSION}/op_linux_${ARCH}_${OP_VERSION}.zip" -O op.zip
+unzip -d op op.zip
+# Might want to move the op binary later on, but keeping it here for now until I know things works.
+# The question is whether this gets updated with each build.
+mkdir $OP_DEST_DIR
+mv op/op $OP_DEST_DIR
+groupadd -r -g 903 onepassword-cli
+chgrp onepassword-cli ${OP_DEST_DIR}/op
+chmod g+s ${OP_DEST_DIR}/op
+ln -sf ${OP_DEST_DIR}/op /usr/bin/op
 # Testing whether the files are actually updated
+echo "1Password CLI updated at $(date +%Y-%m-%d-%T)" | tee ${OP_DEST_DIR}/update.txt
+echo "version: ${OP_VERSION}" | tee --append ${OP_DEST_DIR}/update.txt
+
+echo "::endgroup::"
+
+# Testing whether the files are actually updated
+# Working on a Lambda to get the 1Password version
 echo "1Password updated at $(date +%Y-%m-%d-%T)" | tee ${DEST_DIR}/update.txt
-echo "version $(/opt/1Password/1password --version)" | tee --append ${DEST_DIR}/update.txt
 
 echo "1Password install complete!"
