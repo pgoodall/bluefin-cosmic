@@ -40,7 +40,11 @@ configure-dev-groups:
     for group in docker libvirt; do
         if ! grep -q "^$group:" /etc/group; then
             echo "Adding $group to /etc/group"
-            grep "^$group:" /usr/lib/group | tee -a /etc/group > /dev/null
+            if grep -q "^$group:" /usr/lib/group; then
+                grep "^$group:" /usr/lib/group | tee -a /etc/group > /dev/null
+            else;
+                sudo groupadd -r $group
+            fi
         fi
         usermod -aG $group $CURRENT_USER
     done
