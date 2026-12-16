@@ -34,6 +34,6 @@ dnf5 install -y \
   libpng-devel \
   openssl-devel \
   zlib-ng-devel \
-  virt-manager
+  @virtualization
 
 echo "Installation of development packages complete!"
