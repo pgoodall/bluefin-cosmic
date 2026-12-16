@@ -96,6 +96,8 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
         /ctx/build/40-vscode-install.sh && \
         echo "--- Install Tailscale..." && \
         /ctx/build/41-tailscale-install.sh \
+        echo "Installing development packages..." && \
+        /ctx/build/43-dev-requirements.sh \
     '
 
 ### CLEANUP
